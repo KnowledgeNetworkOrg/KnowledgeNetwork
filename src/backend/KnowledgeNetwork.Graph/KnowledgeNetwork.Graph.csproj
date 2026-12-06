@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- A switch over a kind must name every member, so a new kind fails the build. -->
+    <WarningsAsErrors>CS8509</WarningsAsErrors>
+  </PropertyGroup>
+
+  <!-- The unit tests prove the graph's internal rules where they are decided. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="KnowledgeNetwork.Graph.UnitTests" />
+  </ItemGroup>
+
+</Project>
