@@ -1,0 +1,24 @@
+1. Capture one real board answer for the recording — board 4, plus board 5 if board 4 has no card with both a parent and a blocker — under `Recordings/GitHub/`; this is the only step that needs `gh`, which this sandbox denies, so the file must come from the tool/owner or the run is blocked there.
+2. Add the model under `Model/`: `Graph` (read-only nodes/edges), `Node`, `Edge`, `Origin`, and the `NodeKind`, `EdgeKind`, `NodeState` enums, with no labels/dates/assignees and no Mermaid wording; refer to the `Graph` type by alias or `Model.Graph` so the `KnowledgeNetwork.Graph` namespace cannot shadow it.
+3. Add `IGhCliRunner` and `GhCliRunner`: `gh` invoked through `ProcessStartInfo.ArgumentList`, stdout returned, a 60-second limit, and `GitHubCliException` carrying an actionable sentence while keeping raw stderr only for logs.
+4. Add `BoardOptions` (`SectionName = "Board"`) and the `BoardItem`/`BoardIssue` read records for status, content, parent and blockers.
+5. Implement `BoardReader.ReadAsync`: one `gh api graphql` document using `repositoryOwner` with `Organization`/`User` inline fragments, `items(first: 100, after: $after, archivedStates: [NOT_ARCHIVED])`, status from `fieldValues`, `parent`, `blockedBy(first: 20)`, a cursor loop, and defensive parsing that keeps non-issue items as `Issue = null`.
+6. Implement `BoardGraph.From`: one node per issue, `SubIssueOf` from child to parent, `BlockedBy` from blocked to blocker, off-board nodes once with `OnBoard = false` and null `Status`, node/edge deduplication, and an `Origin` on every node and edge.
+7. Add `GraphController` at `GET /api/graph`: read the configured board, return `BoardGraph.From(items)`, and map `GitHubCliException` to `502` with the exception's actionable sentence (sign-in says `gh auth login`), never its raw details; treat a blank/missing `Board` section as an actionable `502` too.
+8. Register `BoardOptions`, `IGhCliRunner` and `BoardReader` in `Program.cs`, and add the `"Board": { "Owner": "KnowledgeNetworkOrg", "ProjectNumber": 4 }` section to `appsettings.json`.
+9. Add `BoardReaderTests` using the recording through an NSubstitute `IGhCliRunner`, plus a two-page test whose pages are derived from the recording; no test starts `gh`.
+10. Add `BoardGraphTests` for the sub-issue edge, blocked-by edge, off-board parent made once for two children, non-issue skipped, null `Status`, duplicate issue becoming one node, origin on every node/edge, and one `[Theory]` for `OPEN`/`CLOSED`.
+11. Add `GraphControllerTests` for the `502` sign-in sentence, asserting the raw `gh` detail is absent from the body.
+12. Copy `Recordings/**/*.json` in the unit-test csproj, then build, test and check the endpoint by hand.
+
+Files: new `src/backend/KnowledgeNetwork.Graph/Model/{Graph,Node,Edge,Origin,NodeKind,EdgeKind,NodeState}.cs`, `src/backend/KnowledgeNetwork.Graph/Sources/GitHub/{IGhCliRunner,GhCliRunner,GitHubCliException,BoardOptions,BoardItem,BoardReader,BoardGraph}.cs`, `src/backend/KnowledgeNetwork.Api/Controllers/GraphController.cs`, `src/tests/KnowledgeNetwork.Graph.UnitTests/Sources/GitHub/{BoardReaderTests,BoardGraphTests}.cs`, `src/tests/KnowledgeNetwork.Graph.UnitTests/Api/GraphControllerTests.cs`, `src/tests/KnowledgeNetwork.Graph.UnitTests/Recordings/GitHub/board-items.json` (plus a board-5 file if needed); changed `src/backend/KnowledgeNetwork.Api/Program.cs`, `src/backend/KnowledgeNetwork.Api/appsettings.json`, `src/tests/KnowledgeNetwork.Graph.UnitTests/KnowledgeNetwork.Graph.UnitTests.csproj`.
+
+Out of scope: no storage (the graph is rebuilt per request), no Mermaid and no page change, no labels/milestone/dates/assignees, and no draft issues or pull requests.
+
+Verify: Start the API and request `http://localhost:5100/api/graph`: the JSON has one `node` per issue card on board 4 (ids like `KnowledgeNetworkOrg/KnowledgeNetwork#N`), a `subIssueOf` edge, a `blockedBy` edge, board `status` values, and an `origin` on every node and edge; after signing out of `gh`, the same URL returns `502` with an `error` sentence saying to run `gh auth login`, with no stack trace or raw `gh` output.
+```
+dotnet build src/KnowledgeNetwork.sln
+dotnet test src/tests/KnowledgeNetwork.Graph.UnitTests
+```
+
+Assumptions: the real recording must come from a `gh` run, and `gh` is not installed or runnable here, so the tool/owner must supply it and I will not fabricate one; if board 4 lacks a parent-plus-blocker pair, board 5's answer is used too; the query uses `repositoryOwner` with `Organization`/`User` inline fragments rather than guessing an owner root; `Status` is read from the item's `fieldValues` where the field is named `Status`; an off-board node's origin is the card that named it, and when two cards give one issue different statuses the first on-board status wins; a missing project or blank `Board` configuration is reported as an actionable `502`.
