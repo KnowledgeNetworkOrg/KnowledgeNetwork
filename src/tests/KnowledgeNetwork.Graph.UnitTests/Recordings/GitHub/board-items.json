@@ -1,0 +1,164 @@
+{
+  "data": {
+    "repositoryOwner": {
+      "projectV2": {
+        "items": {
+          "pageInfo": {
+            "hasNextPage": false,
+            "endCursor": "Y3Vyc29yOnYyOpK5MjAyNi0xMi0wNlQyMjowNzo1Mlow"
+          },
+          "nodes": [
+            {
+              "fieldValues": {
+                "nodes": [
+                  {
+                    "name": "Backlog",
+                    "field": {
+                      "name": "Status"
+                    }
+                  }
+                ]
+              },
+              "content": {
+                "__typename": "Issue",
+                "number": 1,
+                "title": "See the board's plan as one diagram",
+                "url": "https://github.com/KnowledgeNetworkOrg/KnowledgeNetwork/issues/1",
+                "state": "OPEN",
+                "repository": {
+                  "nameWithOwner": "KnowledgeNetworkOrg/KnowledgeNetwork"
+                },
+                "parent": null,
+                "blockedBy": {
+                  "nodes": []
+                }
+              }
+            },
+            {
+              "fieldValues": {
+                "nodes": [
+                  {
+                    "name": "In progress",
+                    "field": {
+                      "name": "Status"
+                    }
+                  }
+                ]
+              },
+              "content": {
+                "__typename": "Issue",
+                "number": 2,
+                "title": "Read the board's issues into the graph",
+                "url": "https://github.com/KnowledgeNetworkOrg/KnowledgeNetwork/issues/2",
+                "state": "OPEN",
+                "repository": {
+                  "nameWithOwner": "KnowledgeNetworkOrg/KnowledgeNetwork"
+                },
+                "parent": {
+                  "number": 1,
+                  "title": "See the board's plan as one diagram",
+                  "url": "https://github.com/KnowledgeNetworkOrg/KnowledgeNetwork/issues/1",
+                  "state": "OPEN",
+                  "repository": {
+                    "nameWithOwner": "KnowledgeNetworkOrg/KnowledgeNetwork"
+                  }
+                },
+                "blockedBy": {
+                  "nodes": []
+                }
+              }
+            },
+            {
+              "fieldValues": {
+                "nodes": [
+                  {
+                    "name": "Backlog",
+                    "field": {
+                      "name": "Status"
+                    }
+                  }
+                ]
+              },
+              "content": {
+                "__typename": "Issue",
+                "number": 3,
+                "title": "Draw the graph as a Mermaid flowchart",
+                "url": "https://github.com/KnowledgeNetworkOrg/KnowledgeNetwork/issues/3",
+                "state": "OPEN",
+                "repository": {
+                  "nameWithOwner": "KnowledgeNetworkOrg/KnowledgeNetwork"
+                },
+                "parent": {
+                  "number": 1,
+                  "title": "See the board's plan as one diagram",
+                  "url": "https://github.com/KnowledgeNetworkOrg/KnowledgeNetwork/issues/1",
+                  "state": "OPEN",
+                  "repository": {
+                    "nameWithOwner": "KnowledgeNetworkOrg/KnowledgeNetwork"
+                  }
+                },
+                "blockedBy": {
+                  "nodes": [
+                    {
+                      "number": 2,
+                      "title": "Read the board's issues into the graph",
+                      "url": "https://github.com/KnowledgeNetworkOrg/KnowledgeNetwork/issues/2",
+                      "state": "OPEN",
+                      "repository": {
+                        "nameWithOwner": "KnowledgeNetworkOrg/KnowledgeNetwork"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "fieldValues": {
+                "nodes": [
+                  {
+                    "name": "Backlog",
+                    "field": {
+                      "name": "Status"
+                    }
+                  }
+                ]
+              },
+              "content": {
+                "__typename": "Issue",
+                "number": 4,
+                "title": "The page draws the roadmap diagram",
+                "url": "https://github.com/KnowledgeNetworkOrg/KnowledgeNetwork/issues/4",
+                "state": "OPEN",
+                "repository": {
+                  "nameWithOwner": "KnowledgeNetworkOrg/KnowledgeNetwork"
+                },
+                "parent": {
+                  "number": 1,
+                  "title": "See the board's plan as one diagram",
+                  "url": "https://github.com/KnowledgeNetworkOrg/KnowledgeNetwork/issues/1",
+                  "state": "OPEN",
+                  "repository": {
+                    "nameWithOwner": "KnowledgeNetworkOrg/KnowledgeNetwork"
+                  }
+                },
+                "blockedBy": {
+                  "nodes": [
+                    {
+                      "number": 3,
+                      "title": "Draw the graph as a Mermaid flowchart",
+                      "url": "https://github.com/KnowledgeNetworkOrg/KnowledgeNetwork/issues/3",
+                      "state": "OPEN",
+                      "repository": {
+                        "nameWithOwner": "KnowledgeNetworkOrg/KnowledgeNetwork"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}
