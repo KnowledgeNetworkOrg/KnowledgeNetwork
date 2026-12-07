@@ -13,19 +13,39 @@ public sealed class ViewsControllerTests
     private static readonly string RecordingPath =
         Path.Combine(AppContext.BaseDirectory, "Recordings", "GitHub", "board-items.json");
 
+    // The recording holds the four milestone-1 cards, open when it was captured, and seven closed
+    // archive cards linked to nothing.
     [Fact]
-    public async Task GetRoadmap_RecordedBoard_ReturnsTheFlowchart()
+    public async Task GetRoadmap_RecordedBoard_LeavesOutSettledFinishedCards()
+    {
+        var result = await Controller(Recorded()).GetRoadmap(TestContext.Current.CancellationToken);
+
+        var view = result.ShouldBeOfType<OkObjectResult>().Value.ShouldBeOfType<ViewsController.RoadmapView>();
+        view.Mermaid.ShouldStartWith("flowchart TD\n");
+        view.Mermaid.ShouldContain("subgraph KnowledgeNetwork_1[");
+        view.Mermaid.ShouldContain("KnowledgeNetwork_2 -->|blocks| KnowledgeNetwork_3");
+        view.Mermaid.ShouldNotContain("python_era");
+        view.Shown.ShouldBe(4);
+        view.HiddenFinished.ShouldBe(7);
+    }
+
+    [Fact]
+    public async Task GetRoadmap_ShowFinished_DrawsEveryCard()
+    {
+        var result = await Controller(Recorded()).GetRoadmap(TestContext.Current.CancellationToken, showFinished: true);
+
+        var view = result.ShouldBeOfType<OkObjectResult>().Value.ShouldBeOfType<ViewsController.RoadmapView>();
+        view.Mermaid.ShouldContain("KnowledgeNetwork_python_era_5[");
+        view.Shown.ShouldBe(11);
+        view.HiddenFinished.ShouldBe(0);
+    }
+
+    private static IGhCliRunner Recorded()
     {
         var gh = Substitute.For<IGhCliRunner>();
         gh.RunAsync(Arg.Any<IReadOnlyList<string>>(), Arg.Any<CancellationToken>())
             .Returns(Task.FromResult(File.ReadAllText(RecordingPath)));
-
-        var result = await Controller(gh).GetRoadmap(TestContext.Current.CancellationToken);
-
-        var view = result.ShouldBeOfType<OkObjectResult>().Value.ShouldBeOfType<ViewsController.MermaidView>();
-        view.Mermaid.ShouldStartWith("flowchart TD\n");
-        view.Mermaid.ShouldContain("subgraph KnowledgeNetwork_1[");
-        view.Mermaid.ShouldContain("KnowledgeNetwork_2 -->|blocks| KnowledgeNetwork_3");
+        return gh;
     }
 
     [Fact]

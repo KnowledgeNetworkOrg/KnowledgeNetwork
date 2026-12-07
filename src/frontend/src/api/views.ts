@@ -1,8 +1,15 @@
 import { request } from './http'
 
-/** A picture of the graph as Mermaid text, written by the backend; the page only draws it (ADR-002). */
-export interface MermaidView {
+/**
+ * The roadmap as Mermaid text, written by the backend; the page only draws it (ADR-002). With it,
+ * how many cards the diagram shows and how many finished ones it leaves out.
+ */
+export interface RoadmapView {
   mermaid: string
+  shown: number
+  hiddenFinished: number
 }
 
-export const getRoadmap = (signal?: AbortSignal) => request<MermaidView>('/api/views/roadmap', { signal })
+/** Settled finished work is left out unless showFinished asks for everything. */
+export const getRoadmap = (showFinished: boolean, signal?: AbortSignal) =>
+  request<RoadmapView>(`/api/views/roadmap${showFinished ? '?showFinished=true' : ''}`, { signal })
