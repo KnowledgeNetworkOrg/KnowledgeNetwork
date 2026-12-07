@@ -16,6 +16,13 @@ kept in a private archive ([history](docs/PROJECT_HISTORY.md)).
 
 Needs the .NET 10 SDK, Node 22 and the GitHub CLI (`gh auth login`).
 
+**Double-click `start.cmd`** in the root of the repository. It checks those three are installed,
+builds the backend, starts the backend and the page side by side in one terminal window, and opens
+the page when it answers. Close that window to stop both. Started again while it is running, it only
+opens the page.
+
+By hand, in two terminals:
+
 ```powershell
 dotnet run --project src/backend/KnowledgeNetwork.Api     # the backend, http://localhost:5100
 cd src/frontend; npm ci; npm run dev                       # the page, http://localhost:5180

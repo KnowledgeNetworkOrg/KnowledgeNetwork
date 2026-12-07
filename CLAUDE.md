@@ -48,6 +48,7 @@ In review and Done. A card's text holds every decision an agent needs to build i
 ## Commands
 
 ```powershell
+.\start.cmd                     # the whole project: checks the machine, builds, starts both halves, opens the page
 dotnet build src/KnowledgeNetwork.sln
 dotnet run --project src/backend/KnowledgeNetwork.Api            # http://localhost:5100
 dotnet test src/tests/KnowledgeNetwork.Graph.UnitTests            # unit tests, seconds
@@ -58,7 +59,9 @@ cd src/frontend; npm run lint
 cd src/frontend; npm test                # Vitest, src/**/*.test.ts
 ```
 
-The ports are not KnowledgeNetwork-Code's (5000 and 5173), so both run at once.
+The ports are not KnowledgeNetwork-Code's (5000 and 5173), so both run at once. Its backend has the
+same process name, `KnowledgeNetwork.Api`, so stop a server by its process id or by the process on
+port 5100 or 5180, never by name — stopping by name stops KnowledgeNetwork-Code's too.
 
 ## Session start
 
