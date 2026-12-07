@@ -4,6 +4,8 @@ namespace KnowledgeNetwork.Graph.Sources.GitHub;
 
 public sealed class BoardReader
 {
+    // repositoryOwner with both fragments reads a board whether the owner is an organization or a
+    // person, without a second query to find out which.
     private const string BoardQuery = """
         query BoardItems($owner: String!, $number: Int!, $after: String) {
           repositoryOwner(login: $owner) {
@@ -99,7 +101,9 @@ public sealed class BoardReader
                 "graphql",
                 "-f",
                 $"query={BoardQuery}",
-                "-F",
+                // -f sends a value as a string as written; -F would turn a numeric-looking or
+                // @-prefixed value into something else. Only the project number wants -F.
+                "-f",
                 $"owner={owner}",
                 "-F",
                 $"number={projectNumber}",
@@ -107,7 +111,7 @@ public sealed class BoardReader
 
             if (after is not null)
             {
-                arguments.Add("-F");
+                arguments.Add("-f");
                 arguments.Add($"after={after}");
             }
 

@@ -68,6 +68,8 @@ public static class BoardGraph
             State(issue.State),
             status,
             OnBoard: true,
+            // The node is the board item's issue itself, read whole; its column is one of its
+            // properties, so the field named is the issue, not "status".
             Origin.FromGitHub(id, "issue"));
 
     private static Node OffBoardNode(BoardIssue issue, string referringId, string field) =>

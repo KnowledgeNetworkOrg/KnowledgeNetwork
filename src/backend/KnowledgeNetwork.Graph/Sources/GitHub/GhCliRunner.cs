@@ -3,8 +3,11 @@ using System.Diagnostics;
 
 namespace KnowledgeNetwork.Graph.Sources.GitHub;
 
+/// <summary>The real <see cref="IGhCliRunner"/>: starts <c>gh</c> as a child process.</summary>
 public sealed class GhCliRunner : IGhCliRunner
 {
+    // Long enough for a large board read in one GraphQL page, short enough that a hung gh does
+    // not hold a web request open indefinitely.
     private static readonly TimeSpan Timeout = TimeSpan.FromSeconds(60);
 
     public async Task<string> RunAsync(IReadOnlyList<string> arguments, CancellationToken cancellationToken = default)
@@ -70,6 +73,15 @@ public sealed class GhCliRunner : IGhCliRunner
 
     private static GitHubCliException Failure(string standardError)
     {
+        // A token without the project scope fails with a message that also says "authentication",
+        // but signing in again does not add the scope, so this case is told the command that does.
+        if (standardError.Contains("read:project", StringComparison.OrdinalIgnoreCase))
+        {
+            return new GitHubCliException(
+                "The signed-in GitHub account may not read project boards. Run `gh auth refresh -s read:project` and try again.",
+                standardError);
+        }
+
         if (standardError.Contains("gh auth login", StringComparison.OrdinalIgnoreCase)
             || standardError.Contains("not logged in", StringComparison.OrdinalIgnoreCase)
             || standardError.Contains("authentication", StringComparison.OrdinalIgnoreCase)

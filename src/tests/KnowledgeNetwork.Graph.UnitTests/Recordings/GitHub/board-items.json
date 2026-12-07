@@ -5,12 +5,212 @@
         "items": {
           "pageInfo": {
             "hasNextPage": false,
-            "endCursor": "Y3Vyc29yOnYyOpK5MjAyNi0xMi0wNlQyMjowNzo1Mlow"
+            "endCursor": "Y3Vyc29yOnYyOpK5MDAwMDAwMDAuMDY2NjY2NjY2NjY2NjY2Ns4Tvqyn"
           },
           "nodes": [
             {
               "fieldValues": {
                 "nodes": [
+                  {},
+                  {},
+                  {
+                    "name": "Done",
+                    "field": {
+                      "name": "Status"
+                    }
+                  }
+                ]
+              },
+              "content": {
+                "__typename": "Issue",
+                "number": 5,
+                "title": "Data in — ingest pipeline (write side)",
+                "url": "https://github.com/KnowledgeNetworkOrg/KnowledgeNetwork-python-era/issues/5",
+                "state": "CLOSED",
+                "repository": {
+                  "nameWithOwner": "KnowledgeNetworkOrg/KnowledgeNetwork-python-era"
+                },
+                "parent": null,
+                "blockedBy": {
+                  "nodes": []
+                }
+              }
+            },
+            {
+              "fieldValues": {
+                "nodes": [
+                  {},
+                  {},
+                  {
+                    "name": "Done",
+                    "field": {
+                      "name": "Status"
+                    }
+                  }
+                ]
+              },
+              "content": {
+                "__typename": "Issue",
+                "number": 6,
+                "title": "The shape — data model & contract",
+                "url": "https://github.com/KnowledgeNetworkOrg/KnowledgeNetwork-python-era/issues/6",
+                "state": "CLOSED",
+                "repository": {
+                  "nameWithOwner": "KnowledgeNetworkOrg/KnowledgeNetwork-python-era"
+                },
+                "parent": null,
+                "blockedBy": {
+                  "nodes": []
+                }
+              }
+            },
+            {
+              "fieldValues": {
+                "nodes": [
+                  {},
+                  {},
+                  {
+                    "name": "Done",
+                    "field": {
+                      "name": "Status"
+                    }
+                  }
+                ]
+              },
+              "content": {
+                "__typename": "Issue",
+                "number": 7,
+                "title": "Ways of seeing — perspectives (read side)",
+                "url": "https://github.com/KnowledgeNetworkOrg/KnowledgeNetwork-python-era/issues/7",
+                "state": "CLOSED",
+                "repository": {
+                  "nameWithOwner": "KnowledgeNetworkOrg/KnowledgeNetwork-python-era"
+                },
+                "parent": null,
+                "blockedBy": {
+                  "nodes": []
+                }
+              }
+            },
+            {
+              "fieldValues": {
+                "nodes": [
+                  {},
+                  {},
+                  {
+                    "name": "Done",
+                    "field": {
+                      "name": "Status"
+                    }
+                  }
+                ]
+              },
+              "content": {
+                "__typename": "Issue",
+                "number": 8,
+                "title": "Ways of acting — interaction shell",
+                "url": "https://github.com/KnowledgeNetworkOrg/KnowledgeNetwork-python-era/issues/8",
+                "state": "CLOSED",
+                "repository": {
+                  "nameWithOwner": "KnowledgeNetworkOrg/KnowledgeNetwork-python-era"
+                },
+                "parent": null,
+                "blockedBy": {
+                  "nodes": []
+                }
+              }
+            },
+            {
+              "fieldValues": {
+                "nodes": [
+                  {},
+                  {},
+                  {
+                    "name": "Done",
+                    "field": {
+                      "name": "Status"
+                    }
+                  }
+                ]
+              },
+              "content": {
+                "__typename": "Issue",
+                "number": 9,
+                "title": "The loop — sessions and the graph feeding each other",
+                "url": "https://github.com/KnowledgeNetworkOrg/KnowledgeNetwork-python-era/issues/9",
+                "state": "CLOSED",
+                "repository": {
+                  "nameWithOwner": "KnowledgeNetworkOrg/KnowledgeNetwork-python-era"
+                },
+                "parent": null,
+                "blockedBy": {
+                  "nodes": []
+                }
+              }
+            },
+            {
+              "fieldValues": {
+                "nodes": [
+                  {},
+                  {},
+                  {
+                    "name": "Done",
+                    "field": {
+                      "name": "Status"
+                    }
+                  }
+                ]
+              },
+              "content": {
+                "__typename": "Issue",
+                "number": 11,
+                "title": "Direct graph authoring — first MCP write tools (create node, create edge)",
+                "url": "https://github.com/KnowledgeNetworkOrg/KnowledgeNetwork-python-era/issues/11",
+                "state": "CLOSED",
+                "repository": {
+                  "nameWithOwner": "KnowledgeNetworkOrg/KnowledgeNetwork-python-era"
+                },
+                "parent": null,
+                "blockedBy": {
+                  "nodes": []
+                }
+              }
+            },
+            {
+              "fieldValues": {
+                "nodes": [
+                  {},
+                  {},
+                  {},
+                  {
+                    "name": "Done",
+                    "field": {
+                      "name": "Status"
+                    }
+                  }
+                ]
+              },
+              "content": {
+                "__typename": "Issue",
+                "number": 12,
+                "title": "Nodes start work — graph nodes that start work and receive results back as pending nodes",
+                "url": "https://github.com/KnowledgeNetworkOrg/KnowledgeNetwork-python-era/issues/12",
+                "state": "CLOSED",
+                "repository": {
+                  "nameWithOwner": "KnowledgeNetworkOrg/KnowledgeNetwork-python-era"
+                },
+                "parent": null,
+                "blockedBy": {
+                  "nodes": []
+                }
+              }
+            },
+            {
+              "fieldValues": {
+                "nodes": [
+                  {},
+                  {},
+                  {},
                   {
                     "name": "Backlog",
                     "field": {
@@ -37,8 +237,12 @@
             {
               "fieldValues": {
                 "nodes": [
+                  {},
+                  {},
+                  {},
+                  {},
                   {
-                    "name": "In progress",
+                    "name": "In review",
                     "field": {
                       "name": "Status"
                     }
@@ -71,6 +275,8 @@
             {
               "fieldValues": {
                 "nodes": [
+                  {},
+                  {},
                   {
                     "name": "Backlog",
                     "field": {
@@ -115,6 +321,8 @@
             {
               "fieldValues": {
                 "nodes": [
+                  {},
+                  {},
                   {
                     "name": "Backlog",
                     "field": {

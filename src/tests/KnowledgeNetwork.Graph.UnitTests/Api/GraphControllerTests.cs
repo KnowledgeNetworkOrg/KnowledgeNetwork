@@ -2,6 +2,7 @@ using System.Text.Json;
 using KnowledgeNetwork.Api.Controllers;
 using KnowledgeNetwork.Graph.Sources.GitHub;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using NSubstitute;
 using Shouldly;
@@ -21,7 +22,8 @@ public sealed class GraphControllerTests
 
         var controller = new GraphController(
             new BoardReader(gh),
-            Options.Create(new BoardOptions { Owner = "KnowledgeNetworkOrg", ProjectNumber = 4 }));
+            Options.Create(new BoardOptions { Owner = "KnowledgeNetworkOrg", ProjectNumber = 4 }),
+            NullLogger<GraphController>.Instance);
 
         var result = await controller.Get(TestContext.Current.CancellationToken);
 
@@ -36,18 +38,19 @@ public sealed class GraphControllerTests
     }
 
     [Fact]
-    public async Task Get_BoardNotConfigured_Returns502WithActionableSentence()
+    public async Task Get_BoardNotConfigured_Returns500WithActionableSentence()
     {
         var gh = Substitute.For<IGhCliRunner>();
 
         var controller = new GraphController(
             new BoardReader(gh),
-            Options.Create(new BoardOptions()));
+            Options.Create(new BoardOptions()),
+            NullLogger<GraphController>.Instance);
 
         var result = await controller.Get(TestContext.Current.CancellationToken);
 
         var response = result.ShouldBeOfType<ObjectResult>();
-        response.StatusCode.ShouldBe(502);
+        response.StatusCode.ShouldBe(500);
         var error = response.Value.ShouldBeOfType<GraphController.GraphError>();
         error.Error.ShouldContain("Board:Owner");
     }
