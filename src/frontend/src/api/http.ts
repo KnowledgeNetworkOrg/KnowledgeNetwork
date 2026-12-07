@@ -24,8 +24,22 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   }
 
   if (!response.ok) {
-    throw new ApiError(`${response.status} ${response.statusText}`, response.status)
+    // The backend explains its own failures — GitHub unreachable, no board configured — as one
+    // sentence in { "error": ... }. That sentence beats the bare status line when it is there.
+    throw new ApiError((await errorSentence(response)) ?? `${response.status} ${response.statusText}`, response.status)
   }
 
   return (await response.json()) as T
+}
+
+async function errorSentence(response: Response): Promise<string | null> {
+  try {
+    const body: unknown = await response.json()
+    if (typeof body === 'object' && body !== null && 'error' in body && typeof body.error === 'string' && body.error) {
+      return body.error
+    }
+  } catch {
+    // Not JSON, or no body at all: fall back to the status line.
+  }
+  return null
 }
