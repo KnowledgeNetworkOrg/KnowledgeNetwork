@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planning graph research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE work: a research write-up, conclusion first, edited to be scanned
+   IDEA an engineer's review sheet: every claim beside the drawing that shows it
+   PICTURE sample planning graphs drawn the way each proposed view would draw them
+   COLOUR aluminium ground, black ink, white panels, one orange for "the cause / what matters"
+   TYPE Geist 700 + Geist
+   LAYOUT finding and picture-vs-answer tally on top; each view as drawing beside text; stacks under 900px */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#ffffff,#1d1e21);--ink:light-dark(#111111,#e9eaec);--mut:light-dark(#62656b,#9a9da3);--line:light-dark(#cfd1d5,#34363b);--acc:light-dark(#ff4f00,#ff6a26);--acct:light-dark(#b83800,#ff8a4d);--tint:light-dark(#ffe7dc,#3a2216)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance;max-width:16em}
+h2{font-size:clamp(24px,2.8vw,32px);line-height:1.12;letter-spacing:-.015em;margin:0 0 14px;text-wrap:balance;max-width:24em}
+h3{font-size:19px;line-height:1.3;margin:0 0 8px}
+p{margin:0 0 14px;max-width:70ch}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+.lede{font-size:18.5px;max-width:62ch}
+.note{color:var(--mut);font-size:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:clamp(16px,2vw,24px)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:26px}
+.top .panel h3{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.top .tag{font-size:14px;font-weight:500;color:var(--mut)}
+.fate{list-style:none;margin:0;padding:0}
+.fate li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.fate b{font-weight:600}
+.fate .x{color:var(--acct);font-weight:600}
+.nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:22px;font-size:15px}
+.nav a{text-decoration:none;border-bottom:2px solid var(--acc)}
+.alt{background:var(--panel)}
+.alt .panel{background:var(--bg)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:8px}
+.three figure{margin:0}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:14.5px;color:var(--mut);margin-top:10px}
+figcaption b{color:var(--ink)}
+.lessons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.lessons div{border-top:2px solid var(--ink);padding-top:12px}
+.lessons p{font-size:15.5px}
+.scroll{overflow-x:auto}
+.dg{min-width:600px}
+.dg.sm{min-width:0}
+.dg text{font:500 12.5px Geist,system-ui,sans-serif;fill:var(--ink)}
+.dg .sub{font-size:11.5px;font-weight:400;fill:var(--mut)}
+.dg .el{font-size:11.5px;font-weight:500;fill:var(--mut);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.alt .dg .el{stroke:var(--bg)}
+.dg rect{fill:var(--panel);stroke:var(--ink);stroke-width:1.4}
+.alt .dg rect{fill:var(--bg)}
+.dg .ms rect{fill:var(--ink)}
+.dg .ms text,.dg .ms .sub{fill:var(--bg)}
+.dg .focus rect{stroke-width:3}
+.dg .flag rect{stroke:var(--acc);stroke-width:2.6}
+.dg .flag .sub{fill:var(--acct);font-weight:600}
+.dg .done rect,.dg .gone rect,.dg .more rect{stroke:var(--mut)}
+.dg .done text,.dg .gone text,.dg .more text{fill:var(--mut)}
+.dg .gone rect,.dg .more rect,.dg .prop rect{stroke-dasharray:5 4}
+.dg .prop rect{stroke:var(--mut)}
+.dg .new rect,.dg .risk rect{fill:var(--tint);stroke:var(--acc);stroke-width:2}
+.dg .new .sub,.dg .risk .sub{fill:var(--acct)}
+.dg .ai rect{fill:var(--tint)}
+.dg .grp rect{stroke-width:2}
+.dg .cont>rect{fill:none;stroke:var(--mut);stroke-width:1.2}
+.dg .cont text{font-weight:600;fill:var(--mut)}
+.dg .e{stroke:var(--ink);stroke-width:1.6;fill:none}
+.dg .e.cause{stroke:var(--acc);stroke-width:2.8}
+.dg .e.grey{stroke:var(--mut);stroke-width:1.2}
+.dg .e.prop{stroke:var(--mut);stroke-dasharray:6 5;stroke-width:1.8}
+.dg .e.grp{stroke:var(--ink);stroke-linecap:round;opacity:.85}
+.dg .e.rk{stroke:var(--acc);stroke-width:2}
+.dg .mk-ink{fill:var(--ink)}
+.dg .mk-acc{fill:var(--acc)}
+.dg .mk-mut{fill:var(--mut)}
+.dg .ttl{font-weight:600;font-size:13px}
+.dg .hb{stroke:var(--mut);stroke-width:.8;opacity:.55}
+.dg .dot{fill:var(--ink)}
+.dg .bar{fill:var(--mut);stroke:none;opacity:.55}
+.dg .str{fill:none;stroke:var(--ink);stroke-width:1.1;opacity:.7}
+.dg .str.red{stroke:var(--acc);stroke-width:1.6;opacity:1}
+.view{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;align-items:start;padding-block:30px;border-top:1px solid var(--line)}
+.view:first-of-type{border-top:0}
+.view .q{font-size:14px;font-weight:600;color:var(--acct);margin-bottom:4px}
+.facts{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:6px 14px;font-size:15px;margin:14px 0 0;padding:0}
+.facts dt{color:var(--mut)}
+.facts dd{margin:0}
+.meter{display:inline-flex;gap:3px;vertical-align:-1px;margin-right:8px}
+.meter i{width:18px;height:10px;border-radius:2px;background:var(--line)}
+.meter i.on{background:var(--ink)}
+.ask{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+button{font:500 15px Geist,system-ui,sans-serif;min-height:44px;padding:8px 14px;border-radius:8px;border:1.5px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{background:var(--tint)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.echo{font-size:14.5px;border-left:3px solid var(--acc);padding:6px 12px;margin:0 0 12px;background:var(--panel)}
+.answer{font-size:15px;margin-top:12px}
+.prop-card{border:1.5px dashed var(--mut);border-radius:10px;padding:14px;margin-bottom:12px;background:var(--panel)}
+.prop-card.a{border-style:solid;border-color:var(--ink)}
+.prop-card.r{opacity:.5}
+.prop-card blockquote{margin:6px 0 10px;padding-left:10px;border-left:3px solid var(--line);font-size:15px}
+.prop-card .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.prop-card .st{font-size:14px;color:var(--mut)}
+.diff{margin:12px 0 0;padding-left:18px;font-size:15px}
+.mx{border-collapse:collapse;font-size:14px;margin-top:12px}
+.mx th,.mx td{padding:6px 10px;text-align:center;border:1px solid var(--line)}
+.mx th{font-weight:500;color:var(--mut)}
+.mx th[scope=row]{text-align:start;white-space:nowrap}
+table.t{border-collapse:collapse;width:100%;font-size:15px;background:var(--panel)}
+table.t th,table.t td{text-align:start;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+table.t thead th{font-weight:600;border-bottom:2px solid var(--ink)}
+details{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.next{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
+code{overflow-wrap:anywhere;font-size:14px}
+@media(max-width:900px){.top,.view,.next{grid-template-columns:minmax(0,1fr)}.three,.lessons{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){.three,.lessons{grid-template-columns:minmax(0,1fr)}.fate li{grid-template-columns:minmax(0,1fr);gap:2px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mut)}.facts{grid-template-columns:minmax(0,1fr)}.facts dt{margin-top:6px}}
+@media(prefers-reduced-motion:no-preference){.dg .e,.dg g{transition:opacity .35s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+<h1>Build planning graphs that answer questions, not pictures of everything</h1>
+<p class="lede">KnowledgeNetwork should not try to beat Gantt charts with a prettier drawing of the whole plan. It should offer small views that each answer one question about the plan, worked out from the graph by exact rules. AI only translates your question, puts results into words, and proposes links or risks that wait for your approval.</p>
+<p class="note">A visual summary of a research report written 6 December 2026 from four research tracks. The diagrams in sections 4 and 5 are hand-drawn mock-ups on made-up planning items; KnowledgeNetwork would generate the real ones from its graph.</p>
+
+<div class="top">
+<div class="panel">
+<h3>Tools that sold a picture <span class="tag">closed, shrank or were absorbed</span></h3>
+<ul class="fate">
+<li><b>CodeSee</b><span><span class="x">Bought and wound down.</span> Maps of a whole codebase; bought by GitKraken in May 2024.</span></li>
+<li><b>Sourcetrail</b><span><span class="x">Discontinued 2021.</span> A code explorer with no way to make money.</span></li>
+<li><b>GitHub repo visualizer</b><span><span class="x">Hosted version offline.</span> A pretty overview that answered no question.</span></li>
+<li><b>Visual Studio Code Maps</b><span><span class="x">Premium niche.</span> Creating maps is Enterprise-only; large maps needed a performance guide.</span></li>
+<li><b>gitdiagram, DeepWiki</b><span><span class="x">Popular but distrusted.</span> AI diagrams that invent parts and go stale.</span></li>
+</ul>
+</div>
+<div class="panel">
+<h3>Tools that sold an answer <span class="tag">survived inside daily work</span></h3>
+<ul class="fate">
+<li><b>Greptile</b><span>Started as an "AI codebase expert", became AI code review, raised $25M in 2025.</span></li>
+<li><b>AppMap</b><span>Maps of running code, repositioned as "runtime code review", raised $10M.</span></li>
+<li><b>Sourcegraph</b><span>Became search and agent infrastructure; its assistant went Enterprise-only.</span></li>
+<li><b>Obsidian's local graph</b><span>The small graph around one note is the part users keep; the global map is "a bunch of dots".</span></li>
+<li><b>OpenProject</b><span>Compares a plan between any two dates: the one planning tool with history built in.</span></li>
+</ul>
+</div>
+</div>
+
+<nav class="nav" aria-label="Sections">
+<a href="#failed">What failure looks like</a>
+<a href="#lessons">Six lessons</a>
+<a href="#ai">Where AI belongs</a>
+<a href="#foundations">Foundations</a>
+<a href="#views">Five views</a>
+<a href="#open">Open questions</a>
+<a href="#next">Next step</a>
+</nav>
+</div>
+</header>
+
+<section class="band alt" id="failed">
+<div class="wrap">
+<h2>Three ways a graph picture fails</h2>
+<p>Older tools were accurate but unreadable. AI tools are readable but unreliable. Planning tools reduce dependencies to red lines on a calendar. These sketches show each failure; they are drawn for this page, not screenshots.</p>
+<div class="three">
+<figure>
+<svg class="dg sm" id="hair" role="img" aria-label="A tangle of 70 dots joined by 170 crossing lines, unreadable"></svg>
+<figcaption><b>The hairball.</b> Draw every item and link and nothing can be read. Nine of nineteen graph practitioners in one interview study complained of exactly this; Obsidian users call the global view "a bunch of dots" that moves on every load.</figcaption>
+</figure>
+<figure>
+<svg class="dg sm" id="gantt" role="img" aria-label="Task bars on a calendar joined by crossing dependency lines, several red"></svg>
+<figcaption><b>Red strings on a calendar.</b> Jira Plans, Linear and Azure DevOps draw a dependency as a line between date bars that turns red when dates overlap. Links to items outside the plan vanish, and nothing says why something is late. SAFe practitioners call the result a "red mass of strings".</figcaption>
+</figure>
+<figure>
+<svg class="dg sm" id="invent" role="img" aria-label="An AI architecture diagram with one component that does not exist"></svg>
+<figcaption><b>The confident invention.</b> gitdiagram "added a bunch of components and layers that don't exist"; DeepWiki described a build system LibreOffice never used. A code-graph tool tried on these projects was dropped in July 2026 over wrong links.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section class="band" id="lessons">
+<div class="wrap">
+<h2>Six lessons repeat across code tools, planning tools and AI graphs</h2>
+<div class="lessons">
+<div><h3>A picture must answer a named question</h3><p>Survivors sold answers, not overviews. In the best interview study of graph users, one team's users "preferred a table" to the graph built for them.</p></div>
+<div><h3>Never show the whole graph by default</h3><p>Crossing lines are the biggest single obstacle to reading a graph. Every tested fix draws less: collapse groups, merge parallel lines, show a count.</p></div>
+<div><h3>Start from what you are looking for</h3><p>"Search, show context, expand on demand": pick one item and the tool shows its most relevant neighbours, scored by importance minus distance.</p></div>
+<div><h3>Keep things where they were</h3><p>A stable layout helps people find items again. To show change, side-by-side snapshots beat animation.</p></div>
+<div><h3>One bad link poisons the whole picture</h3><p>People trusted wrong AI answers more when shown as a graph. Dashed lines read as "uncertain", but nobody has tested whether that curbs over-trust.</p></div>
+<div><h3>A picture nobody updates is a liability</h3><p>Gantt charts and AI wikis go stale. Reading the graph from GitHub avoids hand upkeep, if each view shows when it last read.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="ai">
+<div class="wrap">
+<h2>Rules compute every fact; AI only translates, words and proposes</h2>
+<p>Measured accuracy of AI-written graph queries is about 30% on Neo4j's benchmark and 60% for the best model on another. In the one user study (LinkQ, 14 practitioners), people over-trusted wrong answers because the graph looked helpful. So AI never draws the structure or the picture. It does three narrower jobs, each checkable.</p>
+<div class="scroll"><svg class="dg" id="flow" role="img" aria-label="Two flows: a question passes through AI choosing a lookup, rules computing, AI wording; AI proposals stay dashed until a person accepts them"></svg></div>
+<p class="note" style="margin-top:10px">Orange-tinted steps use AI. White steps are exact rules or you. Dashed means "proposed, not yet true", and dashing means nothing else anywhere on the page.</p>
+</div>
+</section>
+
+<section class="band" id="foundations">
+<div class="wrap">
+<h2>Foundations: draw less, mark where every link came from</h2>
+<div class="next">
+<div>
+<div class="scroll"><svg class="dg" id="nest" role="img" aria-label="Left: hierarchy and blocking both drawn as lines, crossing. Right: hierarchy as nested boxes, only blocking drawn as arrows"></svg></div>
+<p class="note" style="margin-top:10px">Same four items, same two blocking links. Nesting removes every "part of" line, so only the links that matter remain.</p>
+</div>
+<div>
+<p><b>Parent and child as boxes inside boxes.</b> A milestone holds epics, epics hold issues. Only "blocks" stays an arrow.</p>
+<p><b>Busy items as a count.</b> A milestone with 200 issues shows "200", not 200 lines.</p>
+<p><b>Arrows flow one way, toward the goal.</b> Short chains around the focus, never the whole network.</p>
+<p><b>Every link knows its origin.</b> Declared in GitHub, or proposed by AI; whole kinds can be switched off. Bot noise never becomes a node.</p>
+<p><b>Freshness and a way out.</b> Each view says when it last read GitHub; each item opens the real issue. The graph stays in step with a plain list.</p>
+<p><b>Mermaid comes from code, never from AI,</b> so every box and arrow is a true statement about the graph.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="views">
+<div class="wrap">
+<h2>Five views that answer what a calendar or board cannot</h2>
+<p>Ranked by strength of evidence. No study has tested graph views inside planning tools, so all five are reasoned bets.</p>
+
+<article class="view">
+<div>
+<div class="ask" role="group" aria-label="Sample questions">
+<button type="button" data-q="0" aria-pressed="true">What is stopping March release?</button>
+<button type="button" data-q="1" aria-pressed="false">What does the token risk touch?</button>
+</div>
+<p class="echo" id="echo"></p>
+<div class="scroll"><svg class="dg" id="v1" role="img" aria-label="The slice of the plan that answers the chosen question"></svg></div>
+<p class="answer" id="ans"></p>
+</div>
+<div>
+<p class="q">1. Ask the plan</p>
+<h3>Type a question, see only the slice that answers it</h3>
+<p>A roadmap answers the one question it was built for. This answers whichever you have now. The AI only picks one of a fixed set of lookups ("blockers of X", "path to milestone M", "everything risk R touches") and fills in the names, then the tool repeats back what it ran so a misreading shows at a glance. Far items fold into "+9 more".</p>
+<dl class="facts">
+<dt>AI's role</dt><dd>Chooses the lookup; words the answer</dd>
+<dt>Evidence</dt><dd><span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i></span>Strong for "start from a focus"; AI accuracy on a small fixed structure unmeasured</dd>
+<dt>In Mermaid?</dt><dd>Yes: each answer is a small diagram</dd>
+</dl>
+</div>
+</article>
+
+<article class="view">
+<div>
+<div class="scroll"><svg class="dg" id="v2" role="img" aria-label="The chain of blockers to March release, with the two real hold-ups in orange"></svg></div>
+<p class="answer">"March release waits on #52, which waits on #41, which waits on #17. <b>#17 has no owner and no activity for 23 days.</b> #52 also waits on design-system #12 in another repository, which has no date."</p>
+</div>
+<div>
+<p class="q">2. Why is this late?</p>
+<h3>Follow the chain of blockers, not the calendar</h3>
+<p>Every tool surveyed only says "these two dates overlap". It cannot flag a blocker with no date, no owner or no recent activity, or one living in another repository or tool. Users ask for exactly these warnings. Because KnowledgeNetwork holds one graph across sources, it can draw the links that cross those lines.</p>
+<dl class="facts">
+<dt>AI's role</dt><dd>Words the computed chain; every sentence links to an item</dd>
+<dt>Evidence</dt><dd><span class="meter"><i class="on"></i><i class="on"></i><i></i></span>Gap well documented; layout research is generic</dd>
+<dt>In Mermaid?</dt><dd>Yes, as a left-to-right chain</dd>
+</dl>
+</div>
+</article>
+
+<article class="view">
+<div>
+<div class="scroll"><svg class="dg" id="v3" role="img" aria-label="The same plan slice last week and today in identical positions, with a new blocker and an item moved out"></svg></div>
+<ul class="diff">
+<li><b>1 item moved out</b> of March release: #63 CSV export went to April.</li>
+<li><b>1 new blocker</b> on the release path: #77 Tax API v2 now blocks #58.</li>
+<li>Nothing else changed in this slice.</li>
+</ul>
+</div>
+<div>
+<p class="q">3. What moved since last week?</p>
+<h3>Plan history as a view, with every item in the same place</h3>
+<p>Jira has no built-in plan history, so teams snapshot by hand or buy add-ons. Here, history comes free from re-reading GitHub. Research gives two rules: show change as side-by-side snapshots rather than animation, and keep positions fixed so people find things.</p>
+<dl class="facts">
+<dt>AI's role</dt><dd>Words the computed difference and ranks it by impact</dd>
+<dt>Evidence</dt><dd><span class="meter"><i class="on"></i><i class="on"></i><i></i></span>Snapshots well studied; AI change summaries untested</dd>
+<dt>In Mermaid?</dt><dd>Partly. Mermaid places nodes itself, so positions may shift between the two; truly fixed positions likely need the custom editor</dd>
+</dl>
+</div>
+</article>
+
+<article class="view">
+<div>
+<div class="scroll"><svg class="dg" id="v4" role="img" aria-label="Confirmed links solid; AI proposals dashed until accepted"></svg></div>
+<div id="props"></div>
+<button type="button" id="reset">Reset the example</button>
+</div>
+<div>
+<p class="q">4. A proposal layer</p>
+<h3>AI adds what is buried in prose, but only after you approve it</h3>
+<p>Much real dependency knowledge sits in issue text, not in typed links. AI suggests what is missing, each suggestion dashed and carrying the exact sentence it came from. Try accepting or rejecting the two above. Proposals are made and stored once, because asking the same AI twice can give different links.</p>
+<dl class="facts">
+<dt>AI's role</dt><dd>Proposes; never applies anything on its own</dd>
+<dt>Evidence</dt><dd><span class="meter"><i class="on"></i><i class="on"></i><i></i></span>Dashed lines read as uncertain; whether that curbs over-trust is untested anywhere</dd>
+<dt>Risk</dt><dd>Approval fatigue: Linear moved to auto-applying its AI triage suggestions in 2025</dd>
+</dl>
+</div>
+</article>
+
+<article class="view">
+<div>
+<div class="scroll"><svg class="dg" id="v5" role="img" aria-label="Areas of work joined by lines whose thickness is the number of blocking links, with a risk linked to what it threatens"></svg></div>
+<div class="scroll">
+<table class="mx" aria-label="The same links as a grid: row blocks column">
+<tr><th></th><th>Auth</th><th>Billing</th><th>Sign-in UI</th><th>Docs</th></tr>
+<tr><th scope="row">Auth</th><td>–</td><td data-n="3">3</td><td data-n="5">5</td><td></td></tr>
+<tr><th scope="row">Billing</th><td></td><td>–</td><td data-n="1">1</td><td></td></tr>
+<tr><th scope="row">Sign-in UI</th><td></td><td></td><td>–</td><td></td></tr>
+<tr><th scope="row">Docs</th><td></td><td></td><td></td><td>–</td></tr>
+</table>
+</div>
+</div>
+<div>
+<p class="q">5. Coupling and risk map</p>
+<h3>Treat a tangle of dependencies as a diagnosis</h3>
+<p>Instead of drawing every "blocks" link, group items by area and draw one line between groups, as thick as the number of links. Each risk is its own node, joined to what it threatens. Inside a dense area, a grid (row blocks column) can replace the arrows; grids beat arrows on some tasks for dense graphs and lose on following paths.</p>
+<dl class="facts">
+<dt>AI's role</dt><dd>Proposes cross-cutting themes; explains a hotspot</dd>
+<dt>Evidence</dt><dd><span class="meter"><i class="on"></i><i></i><i></i></span>Weakest: argued by practitioners, not measured</dd>
+<dt>In Mermaid?</dt><dd>Partly; the grid needs the custom editor</dd>
+</dl>
+</div>
+</article>
+
+<p><b>What not to build:</b> a whole-plan "galaxy" as the main screen, AI-written Mermaid, and AI-applied links that look the same as human ones. Each repeats a documented failure above.</p>
+</div>
+</section>
+
+<section class="band" id="open">
+<div class="wrap">
+<h2>The biggest unknowns are about AI trust, and only real use can settle them</h2>
+<table class="t stack">
+<thead><tr><th>Open question</th><th>Why it matters</th><th>What exists now</th></tr></thead>
+<tbody>
+<tr><td>Do dashed "proposed" links actually stop over-trust?</td><td>View 4 depends on it</td><td>Nothing. The one study found graphs raise trust in wrong answers</td></tr>
+<tr><td>How accurate is "question to fixed lookup" on a small planning graph?</td><td>Whether view 1 needs a review step</td><td>Only open-ended benchmarks, 30 to 60%</td></tr>
+<tr><td>Are AI-worded summaries of computed chains and differences accurate enough?</td><td>Views 2 and 3</td><td>Chart captions are error-prone; captions from structured facts untested</td></tr>
+<tr><td>Does a stable layout help over weeks of revisits?</td><td>Whether to invest in fixed positions beyond Mermaid</td><td>Single-session studies only</td></tr>
+<tr><td>Can GitHub "blocked by" links cross repositories?</td><td>View 2's main selling point on GitHub</td><td>GitHub's announcement is silent</td></tr>
+<tr><td>How many items fit in a layered or nested view before it stops reading?</td><td>Sets the default slice size</td><td>No measured limit</td></tr>
+<tr><td>Will people keep approving proposals, or tire and auto-accept?</td><td>Ongoing cost of view 4</td><td>Only Linear's move to auto-apply</td></tr>
+<tr><td>Has any vendor shipped history, "why late" or graph views since late 2025?</td><td>Whether the gap is still open</td><td>Not checked: Miro, Monday, ClickUp, Productboard and Copilot planning were skipped</td></tr>
+</tbody>
+</table>
+<p class="note" style="margin-top:12px">Thin spots in the evidence: CodeSee's shutdown date conflicts between sources and its reasons come only from an AI-written profile; Sourcetrail's own shutdown post could not be retrieved; no tool publishes usage numbers, so "people looked once and never came back" is inferred from business outcomes and anecdote.</p>
+
+<details>
+<summary>Key sources, by claim</summary>
+<table class="t stack">
+<thead><tr><th>Claim</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>GitKraken bought CodeSee, May 2024</td><td><a href="https://gitkraken.com/press/gitkraken-acquires-codesee-launches-devex-platform">GitKraken press release</a></td></tr>
+<tr><td>Sourcetrail went open source, then was discontinued</td><td><a href="https://www.infoworld.com/article/2264662/sourcetrail-code-navigator-now-free-open-source.html">InfoWorld</a>, <a href="https://en.wikipedia.org/wiki/Sourcetrail">Wikipedia</a></td></tr>
+<tr><td>Greptile repositioned as code review, $25M</td><td><a href="https://siliconangle.com/2025/09/23/greptile-bags-25m-funding-take-coderabbit-graphite-ai-code-validation/">SiliconANGLE</a></td></tr>
+<tr><td>gitdiagram invents components</td><td><a href="https://www.producthunt.com/p/gitdiagram-2/gitdiagram?page=2">Product Hunt</a></td></tr>
+<tr><td>DeepWiki presents errors confidently, goes stale</td><td><a href="https://forum.openwrt.org/t/important-consideration-deepwiki-ai-generated-docs-may-contain-inaccuracies/249471">OpenWrt forum</a></td></tr>
+<tr><td>Jira Plans: red line only on date conflict; outside links not drawn</td><td><a href="https://support.atlassian.com/jira-software-cloud/docs/change-how-advanced-roadmaps-displays-dependencies">Atlassian docs</a></td></tr>
+<tr><td>Jira has no built-in plan history</td><td><a href="https://jira.atlassian.com/browse/JRACLOUD-88013">JRACLOUD-88013</a></td></tr>
+<tr><td>GitHub issue dependencies, August 2025</td><td><a href="https://github.blog/changelog/2025-08-21-dependencies-on-issues/">GitHub changelog</a></td></tr>
+<tr><td>OpenProject compares any two dates</td><td><a href="https://www.openproject.org/blog/news-product-team-baseline/">OpenProject</a></td></tr>
+<tr><td>"Red mass of strings" as a coupling symptom</td><td><a href="https://blogs.vmware.com/tanzu/staying-lean-in-a-safe-organization/">VMware Tanzu</a></td></tr>
+<tr><td>Practitioners: hairballs, "preferred a table"</td><td><a href="https://arxiv.org/html/2304.01311">Li et al., Knowledge Graphs in Practice</a></td></tr>
+<tr><td>Search, show context, expand on demand</td><td><a href="https://dig.cmu.edu/publications/2009-doigraphs.html">van Ham &amp; Perer 2009</a></td></tr>
+<tr><td>Stable layouts help find things; snapshots beat animation</td><td><a href="https://rd.springer.com/chapter/10.1007/978-3-642-36763-2_42">Archambault &amp; Purchase 2012</a>, <a href="https://research.monash.edu/en/publications/animation-small-multiples-and-the-effect-of-mental-map-preservati/">Archambault, Purchase &amp; Pinaud</a></td></tr>
+<tr><td>Dashed lines read as uncertain</td><td><a href="https://aviz.fr/Research/UncertaintySketchy">Boukhelifa et al.</a></td></tr>
+<tr><td>Graphs raise trust in wrong AI answers</td><td><a href="https://arxiv.org/abs/2505.21512">LinkQ study</a></td></tr>
+<tr><td>AI query accuracy 30% and 60%</td><td><a href="https://neo4j.com/blog/developer/benchmarking-neo4j-text2cypher-dataset/">Neo4j</a>, <a href="https://arxiv.org/html/2412.18702v2">CypherBench</a></td></tr>
+<tr><td>AI chart captions contain factual errors</td><td><a href="https://arxiv.org/html/2312.10160v2">CHOCOLATE</a></td></tr>
+<tr><td>Approval steps help control, slow people down</td><td><a href="https://hilsva.github.io/">HiLSVA</a></td></tr>
+<tr><td>Linear auto-applies AI triage suggestions</td><td><a href="https://linear.app/changelog/2025-09-19-auto-apply-triage-suggestions">Linear changelog</a></td></tr>
+<tr><td>Obsidian users on the graph view</td><td><a href="https://forum.obsidian.md/t/whats-the-point-of-the-graph-view-how-are-you-using-it/71316">Obsidian forum</a></td></tr>
+</tbody>
+</table>
+</details>
+</div>
+</section>
+
+<section class="band alt" id="next">
+<div class="wrap next">
+<div>
+<h2>Next step: build views 1 and 2 in Mermaid on one real repository</h2>
+<p>The question changes from "how should a planning graph look?" to "which questions should it answer that no calendar or board can?". The cheapest test is to generate "Ask the plan" and "Why is this late?" from KnowledgeNetwork's own board, and see whether you open them in a weekly planning session. Coming back to a view is the one test no study could run for you.</p>
+</div>
+<div class="panel">
+<p><b>Full report</b>, with 136 linked sources and the complete tool catalogue:</p>
+<p style="margin:0"><code>docs/GRAPH_VISUALIZATION_RESEARCH.md</code>, beside this page.</p>
+</div>
+</div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bpt=(n,tx,ty)=>{const cx=n.x+n.w/2,cy=n.y+n.h/2,dx=tx-cx,dy=ty-cy;if(!dx&&!dy)return[cx,cy];const s=Math.min(dx?n.w/2/Math.abs(dx):1e9,dy?n.h/2/Math.abs(dy):1e9);return[cx+dx*s,cy+dy*s]};
+const render=(el,sp)=>{
+  const id=el.id,N={};
+  sp.nodes.forEach(n=>{n.h=n.h||(n.s?48:38);N[n.k]=n});
+  const mk=['ink','acc','mut'].map(c=>`<marker id="${id}-${c}" viewBox="0 0 10 10" refX="9.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0,0L10,5L0,10z" class="mk-${c}"/></marker>`).join('');
+  const box=n=>{
+    if((n.c||'').includes('cont'))return `<g class="${n.c}"><rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="8"/><text x="${n.x+10}" y="${n.y+18}">${esc(n.t)}</text></g>`;
+    const cx=n.x+n.w/2,cy=n.y+n.h/2;
+    const t=n.s?`<text x="${cx}" y="${cy-4}" text-anchor="middle">${esc(n.t)}</text><text class="sub" x="${cx}" y="${cy+13}" text-anchor="middle">${esc(n.s)}</text>`:`<text x="${cx}" y="${cy+4.5}" text-anchor="middle">${esc(n.t)}</text>`;
+    return `<g class="${n.c||''}"><rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="6"/>${t}</g>`};
+  const edge=e=>{
+    const a=N[e.f],b=N[e.t],ca=[a.x+a.w/2,a.y+a.h/2],cb=[b.x+b.w/2,b.y+b.h/2];
+    const p=bpt(a,cb[0],cb[1]),q=bpt(b,ca[0],ca[1]),c=e.c||'';
+    const col=/cause|rk/.test(c)?'acc':/grey|prop/.test(c)?'mut':'ink';
+    const m=e.nm?'':` marker-end="url(#${id}-${col})"`;
+    const w=e.sw?` style="stroke-width:${e.sw}px"`:'';
+    const l=e.l?`<text class="el" x="${(p[0]+q[0])/2+(e.lx||0)}" y="${(p[1]+q[1])/2-6+(e.ly||0)}" text-anchor="middle">${esc(e.l)}</text>`:'';
+    return `<line class="e ${c}" x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}"${m}${w}/>${l}`};
+  const conts=sp.nodes.filter(n=>(n.c||'').includes('cont')),rest=sp.nodes.filter(n=>!(n.c||'').includes('cont'));
+  const txt=(sp.txt||[]).map(t=>`<text class="${t.c||''}" x="${t.x}" y="${t.y}" text-anchor="${t.a||'start'}">${esc(t.t)}</text>`).join('');
+  const ln=(sp.lines||[]).map(l=>`<line x1="${l[0]}" y1="${l[1]}" x2="${l[2]}" y2="${l[3]}" stroke="var(--line)" stroke-width="1.5"/>`).join('');
+  el.setAttribute('viewBox',`0 0 ${sp.w} ${sp.h}`);
+  el.innerHTML=`<defs>${mk}</defs>${ln}${conts.map(box).join('')}${rest.map(box).join('')}${(sp.edges||[]).map(edge).join('')}${txt}`};
+
+/* failure sketches */
+{
+  let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;
+  const P=[];for(let i=0;i<70;i++)P.push([18+r()*264,14+r()*172]);
+  let L='';for(let i=0;i<170;i++){const a=P[Math.floor(r()*70)],b=P[Math.floor(r()*70)];L+=`<line class="hb" x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}"/>`}
+  const D=P.map(p=>`<circle class="dot" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${(2+r()*3).toFixed(1)}"/>`).join('');
+  const h=document.getElementById('hair');h.setAttribute('viewBox','0 0 300 200');h.innerHTML=L+D;
+}
+{
+  const B=[[20,70],[70,90],[40,110],[110,80],[150,100],[95,140],[200,85]];
+  const Dp=[[0,1,0],[0,3,1],[1,4,0],[2,5,1],[3,6,1],[1,5,0],[2,4,0],[4,6,1],[0,6,0],[5,6,1],[1,3,0]];
+  const y=i=>14+i*26;
+  const bars=B.map((b,i)=>`<rect class="bar" x="${b[0]}" y="${y(i)}" width="${b[1]}" height="14" rx="3"/>`).join('');
+  const st=Dp.map(([a,b,red])=>{const x1=B[a][0]+B[a][1],y1=y(a)+7,x2=B[b][0],y2=y(b)+7;return `<path class="str${red?' red':''}" d="M${x1},${y1}C${x1+40},${y1} ${x2-40},${y2} ${x2},${y2}"/>`}).join('');
+  const g=document.getElementById('gantt');g.setAttribute('viewBox','0 0 300 200');g.innerHTML=bars+st;
+}
+render(document.getElementById('invent'),{w:300,h:200,nodes:[
+  {k:'w',x:8,y:20,w:120,t:'Web app'},
+  {k:'a',x:170,y:20,w:122,t:'API gateway'},
+  {k:'c',x:170,y:86,w:122,t:'CacheService',s:'does not exist',c:'flag gone'},
+  {k:'d',x:170,y:156,w:122,t:'Database'},
+  {k:'j',x:8,y:156,w:120,t:'Job runner'}],
+ edges:[{f:'w',t:'a'},{f:'a',t:'c'},{f:'c',t:'d'},{f:'j',t:'d'}]});
+
+/* where AI belongs */
+{
+  const X=i=>5+i*158,Y=i=>5+i*196;
+  render(document.getElementById('flow'),{w:770,h:230,nodes:[
+    {k:'q',x:X(0),y:34,w:128,t:'You ask',s:'in plain words'},
+    {k:'l',x:X(1),y:34,w:128,t:'Picks a lookup',s:'from a fixed set',c:'ai'},
+    {k:'c',x:X(2),y:34,w:128,t:'Rules compute',s:'exact answer'},
+    {k:'w',x:X(3),y:34,w:128,t:'Words it',s:'claims link out',c:'ai'},
+    {k:'y',x:X(4),y:34,w:128,t:'You read it',s:'and check it'},
+    {k:'r',x:Y(0),y:154,w:150,t:'Reads issue text',s:'finds a hint',c:'ai'},
+    {k:'p',x:Y(1),y:154,w:150,t:'Proposal',s:'dashed, with quote',c:'prop'},
+    {k:'u',x:Y(2),y:154,w:150,t:'You accept',s:'or reject'},
+    {k:'g',x:Y(3),y:154,w:150,t:'Graph and GitHub',s:'now a real link'}],
+   edges:[{f:'q',t:'l'},{f:'l',t:'c'},{f:'c',t:'w'},{f:'w',t:'y'},{f:'r',t:'p',c:'prop'},{f:'p',t:'u',c:'prop'},{f:'u',t:'g'}],
+   txt:[{x:5,y:20,t:'Answering a question',c:'ttl'},{x:5,y:140,t:'Adding knowledge',c:'ttl'}]});
+}
+
+/* foundations: lines vs nesting */
+render(document.getElementById('nest'),{w:760,h:236,nodes:[
+  {k:'m',x:135,y:10,w:90,h:30,t:'Milestone',c:'ms'},
+  {k:'e1',x:30,y:72,w:100,h:30,t:'Epic A'},{k:'e2',x:230,y:72,w:100,h:30,t:'Epic B'},
+  {k:'i1',x:10,y:150,w:55,h:28,t:'#1'},{k:'i2',x:80,y:150,w:55,h:28,t:'#2'},{k:'i3',x:225,y:150,w:55,h:28,t:'#3'},{k:'i4',x:295,y:150,w:55,h:28,t:'#4'},
+  {k:'M',x:400,y:6,w:352,h:196,t:'Milestone: March release',c:'cont'},
+  {k:'A',x:414,y:38,w:168,h:154,t:'Epic A',c:'cont'},{k:'B',x:596,y:38,w:144,h:154,t:'Epic B',c:'cont'},
+  {k:'j1',x:432,y:146,w:55,h:28,t:'#1'},{k:'j2',x:508,y:84,w:55,h:28,t:'#2'},{k:'j3',x:612,y:84,w:55,h:28,t:'#3'},{k:'j4',x:672,y:146,w:55,h:28,t:'#4'}],
+ edges:[{f:'e1',t:'m',c:'grey',nm:1},{f:'e2',t:'m',c:'grey',nm:1},{f:'i1',t:'e1',c:'grey',nm:1},{f:'i2',t:'e1',c:'grey',nm:1},{f:'i3',t:'e2',c:'grey',nm:1},{f:'i4',t:'e2',c:'grey',nm:1},
+  {f:'i2',t:'i3'},{f:'i1',t:'i4'},{f:'j2',t:'j3'},{f:'j1',t:'j4',l:'blocks'}],
+ txt:[{x:180,y:228,t:'Every link a line: 8 lines, 2 crossings',a:'middle',c:'sub'},{x:576,y:228,t:'Nesting: only the 2 blocking arrows remain',a:'middle',c:'sub'}]});
+
+/* view 1: ask the plan */
+{
+  const Q=[
+   {echo:'Showing: everything that blocks March release, up to 2 steps back. 6 of 214 items.',
+    ans:'Three open items stand between you and March release. The longest chain runs through #41 Login API.',
+    sp:{w:760,h:270,nodes:[
+     {k:'m',x:575,y:111,w:165,t:'March release',s:'milestone, the focus',c:'ms focus'},
+     {k:'a',x:320,y:26,w:180,t:'#52 Sign-in page',s:'1 step back'},
+     {k:'b',x:320,y:111,w:180,t:'#58 Billing export',s:'1 step back'},
+     {k:'c',x:320,y:196,w:180,t:'#61 Release notes',s:'1 step back'},
+     {k:'d',x:60,y:26,w:180,t:'#41 Login API',s:'2 steps back'},
+     {k:'e',x:60,y:111,w:180,t:'#33 Tax rules',s:'2 steps back'},
+     {k:'f',x:60,y:196,w:180,t:'+9 more',s:'3+ steps, click to expand',c:'more'}],
+     edges:[{f:'a',t:'m'},{f:'b',t:'m'},{f:'c',t:'m'},{f:'d',t:'a',l:'blocks'},{f:'e',t:'b'},{f:'f',t:'c',c:'grey'}]}},
+   {echo:'Showing: everything the risk "token format may change" touches, and the milestones behind them. 6 of 214 items.',
+    ans:'The risk touches three Auth items and one Sign-in item, and through #52 it reaches March release.',
+    sp:{w:760,h:270,nodes:[
+     {k:'r',x:290,y:111,w:180,t:'Risk: token format',s:'the focus',c:'risk focus'},
+     {k:'a',x:30,y:26,w:180,t:'#17 Auth refactor',s:'Auth'},
+     {k:'b',x:30,y:111,w:180,t:'#41 Login API',s:'Auth'},
+     {k:'c',x:30,y:196,w:180,t:'#88 Session storage',s:'Auth'},
+     {k:'d',x:550,y:26,w:180,t:'#52 Sign-in page',s:'Sign-in UI'},
+     {k:'m',x:550,y:196,w:180,t:'March release',s:'reached through #52',c:'ms'}],
+     edges:[{f:'r',t:'a',c:'rk',l:'threatens'},{f:'r',t:'b',c:'rk'},{f:'r',t:'c',c:'rk'},{f:'r',t:'d',c:'rk',l:'threatens'},{f:'d',t:'m'}]}}];
+  const show=i=>{render(document.getElementById('v1'),Q[i].sp);document.getElementById('echo').textContent=Q[i].echo;document.getElementById('ans').textContent=Q[i].ans;
+    document.querySelectorAll('[data-q]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q==String(i)))};
+  document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.q)));
+  show(0);
+}
+
+/* view 2: why is this late */
+render(document.getElementById('v2'),{w:760,h:230,nodes:[
+  {k:'a',x:10,y:30,w:168,t:'#17 Auth refactor',s:'no owner, idle 23 days',c:'flag'},
+  {k:'b',x:205,y:30,w:165,t:'#41 Login API',s:'in progress'},
+  {k:'c',x:397,y:30,w:165,t:'#52 Sign-in page',s:'waiting'},
+  {k:'m',x:590,y:30,w:160,t:'March release',s:'due 31 March',c:'ms'},
+  {k:'d',x:10,y:155,w:168,t:'#29 SSO config',s:'done',c:'done'},
+  {k:'e',x:205,y:155,w:165,t:'design-system #12',s:'other repo, no date',c:'flag'}],
+ edges:[{f:'a',t:'b',c:'cause'},{f:'b',t:'c'},{f:'c',t:'m'},{f:'d',t:'b',c:'grey'},{f:'e',t:'c',c:'cause',l:'the hold-up',lx:26}],
+ txt:[{x:750,y:222,t:'Orange: the links actually holding things up',a:'end',c:'sub'}]});
+
+/* view 3: what moved */
+{
+  const nodes=[],edges=[];
+  const add=(o,sfx,list,el)=>{list.forEach(n=>nodes.push(Object.assign({},n,{k:n.k+sfx,x:n.x+o})));el.forEach(e=>edges.push(Object.assign({},e,{f:e.f+sfx,t:e.t+sfx})))};
+  const base=[{k:'n41',x:10,y:40,w:108,h:44,t:'#41 Login API'},{k:'n52',x:132,y:40,w:108,h:44,t:'#52 Sign-in'},{k:'m',x:254,y:98,w:110,h:44,t:'March release',c:'ms'},{k:'n58',x:132,y:98,w:108,h:44,t:'#58 Billing'}];
+  add(0,'a',base.concat([{k:'n63',x:132,y:156,w:108,h:44,t:'#63 CSV export'}]),[{f:'n41',t:'n52'},{f:'n52',t:'m'},{f:'n58',t:'m'},{f:'n63',t:'m'}]);
+  add(392,'b',base.concat([{k:'n63',x:132,y:156,w:108,h:44,t:'#63 CSV export',s:'moved to April',c:'gone'},{k:'n77',x:10,y:98,w:108,h:44,t:'#77 Tax API v2',s:'new',c:'new'}]),[{f:'n41',t:'n52'},{f:'n52',t:'m'},{f:'n58',t:'m'},{f:'n77',t:'n58',c:'cause'}]);
+  render(document.getElementById('v3'),{w:760,h:210,nodes,edges,lines:[[380,8,380,204]],txt:[{x:10,y:24,t:'Last week, 29 Nov',c:'ttl'},{x:402,y:24,t:'Today, 6 Dec',c:'ttl'}]});
+}
+
+/* view 4: proposal layer */
+{
+  const P=[
+   {k:'link',head:'#88 Session storage probably blocks #92 Remember me',quote:'From #92: "Blocked until session storage (#88) is in."'},
+   {k:'risk',head:'New risk: the vendor may change the token format',quote:'From a comment on #41: "If the vendor changes the token format we\'ll have to redo this."'}];
+  const st={link:'p',risk:'p'};
+  const draw=()=>{
+    const nodes=[{k:'a',x:10,y:30,w:165,t:'#17 Auth refactor'},{k:'b',x:220,y:30,w:165,t:'#41 Login API'},{k:'c',x:10,y:170,w:165,t:'#88 Session storage'},{k:'d',x:220,y:170,w:165,t:'#92 Remember me'}];
+    const edges=[{f:'a',t:'b'}];
+    if(st.risk!='r')nodes.push({k:'r',x:420,y:100,w:170,t:'Risk: token format',s:st.risk=='a'?'accepted by you':'proposed by AI',c:st.risk=='a'?'risk':'risk prop'});
+    if(st.risk!='r')edges.push({f:'r',t:'b',c:st.risk=='a'?'rk':'prop',l:'threatens'});
+    if(st.link!='r')edges.push({f:'c',t:'d',c:st.link=='a'?'':'prop',l:st.link=='a'?'':'',});
+    render(document.getElementById('v4'),{w:600,h:240,nodes,edges,txt:[{x:10,y:120,t:'Solid: a link declared in GitHub or accepted by you.',c:'sub'},{x:10,y:138,t:'Dashed: proposed by AI, not yet true.',c:'sub'}]});
+    document.getElementById('props').innerHTML=P.map(p=>{const s=st[p.k];
+      const lab=s=='a'?'Accepted: becomes a real link, written back to GitHub':s=='r'?'Rejected: removed and remembered, so it is not proposed again':'Waiting for you';
+      return `<div class="prop-card ${s=='a'?'a':s=='r'?'r':''}"><b>${esc(p.head)}</b><blockquote>${esc(p.quote)}</blockquote><div class="row"><button type="button" data-k="${p.k}" data-v="a"${s!='p'?' disabled':''}>Accept</button><button type="button" data-k="${p.k}" data-v="r"${s!='p'?' disabled':''}>Reject</button><span class="st">${esc(lab)}</span></div></div>`}).join('')};
+  document.getElementById('props').addEventListener('click',ev=>{const b=ev.target.closest('button[data-k]');if(!b)return;st[b.dataset.k]=b.dataset.v;draw()});
+  document.getElementById('reset').addEventListener('click',()=>{st.link='p';st.risk='p';draw()});
+  draw();
+}
+
+/* view 5: coupling and risk map */
+render(document.getElementById('v5'),{w:760,h:270,nodes:[
+  {k:'au',x:20,y:20,w:180,h:64,t:'Auth',s:'6 items',c:'grp'},
+  {k:'bi',x:20,y:186,w:180,h:64,t:'Billing',s:'9 items',c:'grp'},
+  {k:'ui',x:300,y:103,w:180,h:64,t:'Sign-in UI',s:'7 items',c:'grp'},
+  {k:'dc',x:570,y:186,w:170,h:64,t:'Docs',s:'4 items, no links',c:'grp done'},
+  {k:'rk',x:570,y:20,w:170,h:64,t:'Risk: token format',s:'touches 4 items',c:'risk'}],
+ edges:[{f:'au',t:'ui',c:'grp',nm:1,sw:11,l:'5 links',ly:-8},{f:'au',t:'bi',c:'grp',nm:1,sw:7,l:'3 links',lx:-34,ly:6},{f:'bi',t:'ui',c:'grp',nm:1,sw:2.5,l:'1 link',ly:22},
+  {f:'rk',t:'au',c:'rk',l:'threatens 3'},{f:'rk',t:'ui',c:'rk',l:'threatens 1',lx:-34,ly:-6}]});
+document.querySelectorAll('.mx td[data-n]').forEach(td=>{const n=+td.dataset.n;td.style.background=`color-mix(in srgb, var(--acc) ${n*14}%, transparent)`;td.style.fontWeight='600'});
+}
+</script>
+</body>
+</html>
