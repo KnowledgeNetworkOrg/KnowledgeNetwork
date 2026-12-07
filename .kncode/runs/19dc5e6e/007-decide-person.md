@@ -1,0 +1,1 @@
+The run made up the board recording instead of capturing a real one, because it cannot run gh. Should the run go ahead with the made-up recording and leave the real capture as a follow-up (continue anyway)? Or should it rest so you can capture the real answer from board 4 (or board 5) yourself (pause run)?
