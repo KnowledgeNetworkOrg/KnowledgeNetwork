@@ -1,4 +1,5 @@
 using KnowledgeNetwork.Graph.Sources.GitHub;
+using KnowledgeNetwork.Graph.Views;
 using KnowledgeNetwork.Graph.Views.Mermaid;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
@@ -10,7 +11,11 @@ namespace KnowledgeNetwork.Api.Controllers;
 [Route("api/views")]
 public sealed class ViewsController : ControllerBase
 {
-    public sealed record MermaidView(string Mermaid);
+    /// <summary>
+    /// The diagram, how many cards it shows, and how many finished cards it leaves out, so the
+    /// page can say what is missing rather than leave it unexplained.
+    /// </summary>
+    public sealed record RoadmapView(string Mermaid, int Shown, int HiddenFinished);
 
     private readonly BoardReader boardReader;
     private readonly BoardOptions board;
@@ -23,13 +28,24 @@ public sealed class ViewsController : ControllerBase
         this.logger = logger;
     }
 
-    /// <summary>The board's plan as one Mermaid flowchart.</summary>
+    /// <summary>
+    /// The board's plan as one Mermaid flowchart. Settled finished work is left out unless
+    /// <paramref name="showFinished"/> asks for everything.
+    /// </summary>
     [HttpGet("roadmap")]
-    public Task<IActionResult> GetRoadmap(CancellationToken cancellationToken) =>
+    public Task<IActionResult> GetRoadmap(
+        CancellationToken cancellationToken,
+        [FromQuery] bool showFinished = false) =>
         BoardGraphRead.Answer(
             boardReader,
             board,
             logger,
-            graph => Ok(new MermaidView(RoadmapFlowchart.Render(graph))),
+            graph =>
+            {
+                var (drawn, hidden) = showFinished
+                    ? new FinishedWork.Result(graph, 0)
+                    : FinishedWork.WithoutSettled(graph);
+                return Ok(new RoadmapView(RoadmapFlowchart.Render(drawn), drawn.Nodes.Count, hidden));
+            },
             cancellationToken);
 }
