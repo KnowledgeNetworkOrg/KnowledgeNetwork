@@ -1,0 +1,30 @@
+flowchart TD
+    subgraph KnowledgeNetwork_1["#35;1 Milestone"]
+        KnowledgeNetwork_2["#35;2 Read the board"]
+        KnowledgeNetwork_3["#35;3 Draw it"]
+        subgraph KnowledgeNetwork_4["#35;4 Show it"]
+            KnowledgeNetwork_5["#35;5 Sub-step of 4"]
+        end
+    end
+    KnowledgeNetwork_6["#35;6 Finished long ago"]
+    KnowledgeNetwork_7["#35;7 Elsewhere (not on the board)"]
+    KnowledgeNetwork_8["#35;8 Odd #quot;title#quot; #lt;with#gt; #91;marks#93; #124; and #35;"]
+    KnowledgeNetwork_python_era_9["#35;9 From the archive"]
+    KnowledgeNetwork_1 -->|blocks| KnowledgeNetwork_8
+    KnowledgeNetwork_2 -->|blocks| KnowledgeNetwork_3
+    KnowledgeNetwork_3 -->|blocks| KnowledgeNetwork_4
+    KnowledgeNetwork_7 -->|blocks| KnowledgeNetwork_2
+    classDef backlog fill:#f1f5f9,stroke:#64748b,color:#0f172a
+    classDef ready fill:#dbeafe,stroke:#2563eb,color:#0f172a
+    classDef inProgress fill:#fef3c7,stroke:#d97706,color:#0f172a
+    classDef inReview fill:#ede9fe,stroke:#7c3aed,color:#0f172a
+    classDef done fill:#dcfce7,stroke:#16a34a,color:#0f172a
+    classDef noColumn fill:#ffffff,stroke:#94a3b8,color:#0f172a
+    classDef offBoard stroke-dasharray:5 5
+    class KnowledgeNetwork_1 backlog
+    class KnowledgeNetwork_4 ready
+    class KnowledgeNetwork_3 inProgress
+    class KnowledgeNetwork_2 inReview
+    class KnowledgeNetwork_6,KnowledgeNetwork_8,KnowledgeNetwork_python_era_9 done
+    class KnowledgeNetwork_5,KnowledgeNetwork_7 noColumn
+    class KnowledgeNetwork_7 offBoard

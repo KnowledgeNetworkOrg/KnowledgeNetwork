@@ -29,7 +29,7 @@ public sealed class GraphControllerTests
 
         var response = result.ShouldBeOfType<ObjectResult>();
         response.StatusCode.ShouldBe(502);
-        var error = response.Value.ShouldBeOfType<GraphController.GraphError>();
+        var error = response.Value.ShouldBeOfType<ApiError>();
         error.Error.ShouldContain("gh auth login");
 
         var body = JsonSerializer.Serialize(response.Value);
@@ -51,7 +51,7 @@ public sealed class GraphControllerTests
 
         var response = result.ShouldBeOfType<ObjectResult>();
         response.StatusCode.ShouldBe(500);
-        var error = response.Value.ShouldBeOfType<GraphController.GraphError>();
+        var error = response.Value.ShouldBeOfType<ApiError>();
         error.Error.ShouldContain("Board:Owner");
     }
 }
