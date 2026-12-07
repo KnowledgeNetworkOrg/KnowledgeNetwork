@@ -1,1 +1,2 @@
 *.approved.txt text eol=lf
+*.cmd text eol=crlf
