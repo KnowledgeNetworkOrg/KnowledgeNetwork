@@ -1,6 +1,11 @@
 using System.Text.Json.Serialization;
+using KnowledgeNetwork.Graph.Sources.GitHub;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.Configure<BoardOptions>(builder.Configuration.GetSection(BoardOptions.SectionName));
+builder.Services.AddSingleton<IGhCliRunner, GhCliRunner>();
+builder.Services.AddSingleton<BoardReader>();
 
 builder.Services.AddControllers().AddJsonOptions(options =>
     // Kinds go over the wire as words rather than numbers, so a reordered enum cannot change them.
