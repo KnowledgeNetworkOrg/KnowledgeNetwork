@@ -34,4 +34,4 @@ at its top and retired to `archive/`, its name dated the day it was retired (`NA
 | --- | --- |
 | `VISION.md` | The premise, the road, and what is undecided. Locked. |
 | `PROJECT_HISTORY.md` | What came before the restart, and why. Decides nothing. |
-| `GRAPH_VISUALIZATION_RESEARCH.md` | Dated reference material: what graph views, AI graph tools and planning tools teach about the views to build. Decides nothing. `GRAPH_VISUALIZATION_RESEARCH.html` beside it is the same research drawn as diagrams; open it in a browser. |
+| `visualization/Graph_Visualization_research1.md` | Dated reference material: what graph views, AI graph tools and planning tools teach about the views to build. Decides nothing. `Graph_Visualization_research1.html` beside it is the same research drawn as diagrams; open it in a browser. |
